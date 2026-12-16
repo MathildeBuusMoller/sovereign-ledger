@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SOVEREIGN LEDGER — Live Global Wealth & Resource Ticker</title>
+  <style>
+    :root {
+      --bg: #050505; --panel: #0f1115; --border: #222630;
+      --text: #f4f4f5; --muted: #71717a; --gold: #fbbf24; --cyan: #22d3ee; --red: #f87171;
+    }
+    * { box-sizing: border-box; font-family: 'SF Mono', ui-monospace, Menlo, monospace; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+    .terminal { max-width: 760px; width: 100%; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; background: var(--red);
+      border-radius: 50%; margin-right: 6px; box-shadow: 0 0 8px var(--red);
+    }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -1px; font-family: system-ui, sans-serif; }
+    .lead { color: #a1a1aa; font-family: system-ui, sans-serif; font-size: 1rem; margin-bottom: 24px; line-height: 1.5; }
+    .grid { display: grid; gap: 16px; margin-bottom: 24px; }
+    .metric {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; position: relative;
+    }
+    .m-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .m-val { font-size: 2.2rem; font-weight: 800; margin: 10px 0 6px; letter-spacing: -1px; }
+    .m-sub { font-size: 0.85rem; color: #a1a1aa; font-family: system-ui, sans-serif; }
+    .gold { color: var(--gold); }
+    .cyan { color: var(--cyan); }
+    .red { color: var(--red); }
+    .compare-box {
+      background: #14120b; border: 1px solid #453209; border-radius: 12px;
+      padding: 18px; margin-bottom: 20px; font-family: system-ui, sans-serif;
+    }
+    .compare-title { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; text-transform: uppercase; }
+    .btn {
+      width: 100%; background: #ffffff; color: #050505; border: none;
+      padding: 16px; border-radius: 10px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; font-family: system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="top-bar">
+      <span><span class="live-dot"></span>REAL-TIME GLOBAL TELEMETRY</span>
+      <span id="timer">TIME ON PAGE: 0.0s</span>
+    </div>
+
+    <h1>THE SOVEREIGN LEDGER</h1>
+    <p class="lead">The rules of the game aren't hidden—they're just moving too fast to see. Watch how much wealth and energy concentrates at the top in the exact seconds you spend reading this page.</p>
+
+    <div class="grid">
+      <div class="metric">
+        <div class="m-label">Top 10 Global Billionaires — Combined Wealth Gained</div>
+        <div class="m-val gold" id="wealthVal">$0.00</div>
+        <div class="m-sub">Estimated at ~$14,200 gained every single second based on annual net-worth growth.</div>
+      </div>
+
+      <div class="metric">
+        <div class="m-label">Global AI Data Centers — Electricity Consumed</div>
+        <div class="m-val cyan" id="energyVal">0.00 kWh</div>
+        <div class="m-sub">Enough electricity to power <strong id="homesVal">0.0</strong> average households for a full day.</div>
+      </div>
+
+      <div class="metric">
+        <div class="m-label">Global AI Data Centers — Fresh Water Evaporated</div>
+        <div class="m-val red" id="waterVal">0.0 Liters</div>
+        <div class="m-sub">Clean cooling water consumed in real time by global compute clusters.</div>
+      </div>
+    </div>
+
+    <div class="compare-box">
+      <div class="compare-title">What Just 1% of That Live Wealth Gain Could Fund:</div>
+      <div id="impactText" style="font-size: 1rem; line-height: 1.5;">Calculating real-world equivalence...</div>
+    </div>
+
+    <button class="btn" onclick="shareSnapshot()">⚡ Copy Live Receipt to Challenge Leaders & Media</button>
+  </div>
+
+  <script>
+    const startTime = Date.now();
+    const WEALTH_PER_SEC = 14200;
+    const KWH_PER_SEC = 14500;
+    const WATER_PER_SEC = 18500;
+
+    function tick() {
+      const elapsedSec = (Date.now() - startTime) / 1000;
+      const wealth = elapsedSec * WEALTH_PER_SEC;
+      const kwh = elapsedSec * KWH_PER_SEC;
+      const water = elapsedSec * WATER_PER_SEC;
+      const homes = (kwh / 29).toFixed(1);
+
+      document.getElementById("timer").innerText = `TIME ON PAGE: ${elapsedSec.toFixed(1)}s`;
+      document.getElementById("wealthVal").innerText = "$" + wealth.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("energyVal").innerText = kwh.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kWh";
+      document.getElementById("homesVal").innerText = homes;
+      document.getElementById("waterVal").innerText = water.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " Liters";
+
+      const onePercent = wealth * 0.01;
+      const schoolMeals = Math.floor(onePercent / 0.50);
+      const cleanWaterPeople = Math.floor(onePercent / 20);
+
+      document.getElementById("impactText").innerText =
+        `In ${elapsedSec.toFixed(0)} seconds, 1% of the top 10 billionaires' wealth gain ($${onePercent.toFixed(2)}) equals ` +
+        `${schoolMeals.toLocaleString()} school meals for children—or permanent clean water access for ${cleanWaterPeople.toLocaleString()} people.`;
+    }
+
+    function shareSnapshot() {
+      const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(0);
+      const wealth = (elapsedSec * WEALTH_PER_SEC).toLocaleString("en-US", { maximumFractionDigits: 0 });
+      const msg = `In the ${elapsedSec} seconds I spent on The Sovereign Ledger (coded by a 14-year-old), the world's top 10 billionaires gained $${wealth}. Watch the live ticker:`;
+      navigator.clipboard.writeText(msg);
+      alert("Live receipt copied! Paste this on X, Reddit, or send it to a journalist.");
+    }
+
+    setInterval(tick, 50);
+  </script>
+</body>
+</html>
+
