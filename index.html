@@ -42,7 +42,13 @@
     .btn {
       width: 100%; background: #ffffff; color: #050505; border: none;
       padding: 16px; border-radius: 10px; font-size: 1rem; font-weight: 800;
-      cursor: pointer; font-family: system-ui, sans-serif;
+      cursor: pointer; font-family: system-ui, sans-serif; transition: 0.15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    footer {
+      margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+      text-align: center; font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted);
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -81,7 +87,12 @@
       <div id="impactText" style="font-size: 1rem; line-height: 1.5;">Calculating real-world equivalence...</div>
     </div>
 
-    <button class="btn" onclick="shareSnapshot()">⚡ Copy Live Receipt to Challenge Leaders & Media</button>
+    <button class="btn" id="shareBtn" onclick="shareSnapshot()">⚡ Share Live Receipt & Challenge Leaders</button>
+
+    <footer>
+      Built from scratch by a 14-year-old developer • Inspired by <em>Money Game</em><br>
+      Open Source on GitHub • <span style="color: #a1a1aa;">mathildebuusmoller.github.io/sovereign-ledger</span>
+    </footer>
   </div>
 
   <script>
@@ -108,20 +119,33 @@
       const cleanWaterPeople = Math.floor(onePercent / 20);
 
       document.getElementById("impactText").innerText =
-        `In ${elapsedSec.toFixed(0)} seconds, 1% of the top 10 billionaires' wealth gain ($${onePercent.toFixed(2)}) equals ` +
-        `${schoolMeals.toLocaleString()} school meals for children—or permanent clean water access for ${cleanWaterPeople.toLocaleString()} people.`;
+        `In ${elapsedSec.toFixed(0)} seconds, 1% of the top 10 billionaires' wealth gain ($${onePercent.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) equals ` +
+        `${schoolMeals.toLocaleString("en-US")} school meals for children—or permanent clean water access for ${cleanWaterPeople.toLocaleString("en-US")} people.`;
     }
 
-    function shareSnapshot() {
+    async function shareSnapshot() {
       const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(0);
       const wealth = (elapsedSec * WEALTH_PER_SEC).toLocaleString("en-US", { maximumFractionDigits: 0 });
-      const msg = `In the ${elapsedSec} seconds I spent on The Sovereign Ledger (coded by a 14-year-old), the world's top 10 billionaires gained $${wealth}. Watch the live ticker:`;
-      navigator.clipboard.writeText(msg);
-      alert("Live receipt copied! Paste this on X, Reddit, or send it to a journalist.");
+      const liveUrl = "https://github.io";
+      const msg = `In the ${elapsedSec} seconds I spent on The Sovereign Ledger (coded by a 14-year-old), the world's top 10 billionaires gained $${wealth}. Watch the live ticker: ${liveUrl}`;
+
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(msg);
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "The Sovereign Ledger", text: msg, url: liveUrl });
+          return;
+        } catch (err) {}
+      }
+
+      const btn = document.getElementById("shareBtn");
+      btn.innerText = "✅ Copied Receipt + Link! Paste Anywhere";
+      setTimeout(() => { btn.innerText = "⚡ Share Live Receipt & Challenge Leaders"; }, 3000);
     }
 
     setInterval(tick, 50);
   </script>
 </body>
 </html>
-
