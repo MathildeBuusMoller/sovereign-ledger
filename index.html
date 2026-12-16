@@ -45,11 +45,31 @@
       cursor: pointer; font-family: system-ui, sans-serif; transition: 0.15s;
     }
     .btn:active { transform: scale(0.99); }
+    details.sources {
+      margin-top: 20px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px; font-family: system-ui, sans-serif;
+    }
+    details.sources summary {
+      cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #a1a1aa;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.sources summary::-webkit-details-marker { display: none; }
+    details.sources summary::after { content: "+"; font-family: monospace; font-size: 1.1rem; color: var(--muted); }
+    details.sources[open] summary::after { content: "−"; }
+    .sources-body {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: #a1a1aa; line-height: 1.6;
+    }
+    .sources-body p { margin: 0 0 10px; }
+    .sources-body p:last-child { margin-bottom: 0; }
+    .sources-body strong { color: var(--text); }
     footer {
-      margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
       text-align: center; font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted);
       line-height: 1.6;
     }
+    footer a { color: #a1a1aa; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -89,9 +109,20 @@
 
     <button class="btn" id="shareBtn" onclick="shareSnapshot()">⚡ Share Live Receipt & Challenge Leaders</button>
 
+    <details class="sources">
+      <summary>Sources &amp; Methodology</summary>
+      <div class="sources-body">
+        <p><strong>Note:</strong> Counters represent continuous per-second averages derived from annual global estimates rather than live financial or utility feeds.</p>
+        <p><strong>Billionaire Wealth (~$14,200/sec):</strong> Derived from Oxfam inequality reports and Forbes Billionaires annual net-worth growth figures (~$448B/year ÷ 31,536,000 seconds).</p>
+        <p><strong>AI Electricity (~14,500 kWh/sec):</strong> Modeled on International Energy Agency (IEA) data center electricity projections (~460 TWh/year), compared against an average U.S. household consumption of 29 kWh/day (U.S. EIA).</p>
+        <p><strong>Cooling Water (~18,500 L/sec):</strong> Estimated from academic water-footprint research (Li et al., UC Riverside) accounting for on-site evaporative cooling and off-site power generation water intensity.</p>
+        <p><strong>Social Impact Benchmarks:</strong> Calculated using World Food Programme (WFP) school meal cost averages (~$0.50/meal) and charity: water lifetime clean-water project benchmarks (~$20/person).</p>
+      </div>
+    </details>
+
     <footer>
       Built from scratch by a 14-year-old developer • Inspired by <em>Money Game</em><br>
-      Open Source on GitHub • <span style="color: #a1a1aa;">mathildebuusmoller.github.io/sovereign-ledger</span>
+      <a href="https://github.com" target="_blank" rel="noopener">Open Source on GitHub</a> • <span style="color: #a1a1aa;">mathildebuusmoller.github.io/sovereign-ledger</span>
     </footer>
   </div>
 
@@ -124,7 +155,7 @@
     }
 
     async function shareSnapshot() {
-      const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(0);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       const wealth = (elapsedSec * WEALTH_PER_SEC).toLocaleString("en-US", { maximumFractionDigits: 0 });
       const liveUrl = "https://github.io";
       const msg = `In the ${elapsedSec} seconds I spent on The Sovereign Ledger (coded by a 14-year-old), the world's top 10 billionaires gained $${wealth}. Watch the live ticker: ${liveUrl}`;
