@@ -141,7 +141,7 @@
 
       document.getElementById("timer").innerText = `TIME ON PAGE: ${elapsedSec.toFixed(1)}s`;
       document.getElementById("wealthVal").innerText = "$" + wealth.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("energyVal").innerText = kwh.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kWh";
+      document.getElementById("energyVal").innerText = kwh.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kWh";
       document.getElementById("homesVal").innerText = homes;
       document.getElementById("waterVal").innerText = water.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " Liters";
 
